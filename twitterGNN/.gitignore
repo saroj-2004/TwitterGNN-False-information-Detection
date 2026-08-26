@@ -1,0 +1,7 @@
+.venv
+cache
+data
+!data/README.txt
+!data/**/README.txt
+logs
+.env

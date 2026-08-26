@@ -1,0 +1,41 @@
+﻿C:\Users\Thor\Desktop\twitterGNN
+|-- .gitignore
+|-- .python-version
+|-- claude.txt
+|-- data.zip
+|-- data_loader.py
+|-- development_changes.doc
+|-- main.py
+|-- model.py
+|-- playBook.md
+|-- presentationScript.md
+|-- progressLogs.doc
+|-- pyproject.toml
+|-- README.md
+|-- README.txt
+|-- requirements.txt
+|-- trainer.py
+|-- tree.bat
+|-- tree.ps1
+|-- tree.txt
+|-- UPGRADES.md
+|-- uv.lock
++-- [cache]
+    |-- Twitter15_bert.pkl
++-- [data]
+    |-- README.txt
+    +-- [Twitter15]
+        |-- label.txt
+        |-- source_tweets.txt
+        |-- ... (more files hidden)
+        +-- [tree]
+            |-- 265953285247209472.txt
+            |-- 273182568298450945.txt
+      +-- [Twitter16]
+        |-- label.txt
+        |-- source_tweets.txt
+        |-- ... (more files hidden)
+        +-- [tree]
+            |-- 498430783699554305.txt
+            |-- 500378223977721856.txt
+     

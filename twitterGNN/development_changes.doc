@@ -1,0 +1,48 @@
+Development Changes and Upgrades
+Date: 2026-06-08
+
+Overview
+--------
+This document summarizes recent changes made to the ICP-BGCN project to improve usability, correctness, and match the paper defaults. The workspace did not contain a Git metadata folder visible here, so changes are summarized from the repository files and recent edits.
+
+Key Changes
+-----------
+1) Masked mean pooling in BiGCN / model.py
+   - File: model.py
+   - Change: BiGCN.forward now accepts a `mask` and computes a node-masked mean when pooling propagation features.
+   - Rationale: Previously mean-pooling across padded nodes diluted signals for small events; masking ensures only real nodes contribute to the propagation vector.
+   - Effect: Improves representation fidelity for padded batches and can positively affect validation accuracy.
+
+2) Interactive launcher (menu-only) and defaults in main.py
+   - File: main.py
+   - Change: Replaced flag-driven startup with a menu-only launcher. Defaults now follow the paper (dropout=0.2, drop_edge=0.2, hidden_dim=64, out_dim=64, epochs=200, batch_size=128, lr=5e-4).
+   - Change: Deferred heavy imports (`torch`, `data_loader`, `trainer`) until after the menu selection so the menu appears immediately without waiting for expensive module initialization (e.g., transformers/BERT model setup).
+   - Rationale: Improve user experience (faster interactive startup) and avoid confusion around mismatched defaults.
+   - Effect: Faster menu display and simpler interactive workflow. CLI flags were intentionally removed to make the launcher the primary entry point.
+
+3) Documentation updates
+   - Files: README.md, playBook.md, commands.txt
+   - Change: Updated README and playBook to reflect the interactive launcher and new defaults. Created `commands.txt` as a short reference for the launcher menu.
+   - Rationale: Keep docs aligned with the current behavior and defaults.
+
+4) Small correctness and UX fixes
+   - Files: trainer.py (no functional change), other small edits across repo
+   - Change: Minor refactors and checks; ensured training loop uses early stopping and metrics reporting as before.
+
+Why these changes were made
+--------------------------
+- Masking fix addresses a correctness issue where padded nodes diluted the graph-level features and could reduce accuracy for many examples.
+- Using a menu and deferring heavy imports reduces perceived latency at launch and makes running experiments more approachable for interactive users.
+- Aligning the default dropout to 0.2 brings the codebase closer to paper-reported hyperparameters.
+
+
+Files Touched (summary)
+-----------------------
+- model.py
+- main.py
+- README.md
+- playBook.md
+- commands.txt
+
+Prepared by: Automated assistant (local edits summary)
+Approved: Satyam Lamsal (Its basically it)
