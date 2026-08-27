@@ -8,7 +8,7 @@ const PRED_COLORS = {
   'Unverified': '#f59e0b',
 }
 
-export default function PropagationGraph({ result }) {
+export default function PropagationGraph({ result, replayTrigger }) {
   const svgRef = useRef(null)
   const [tooltip, setTooltip] = useState(null)
   const [selectedNode, setSelectedNode] = useState(null)
@@ -52,6 +52,12 @@ export default function PropagationGraph({ result }) {
     setTimelineProgress(100)
     setIsReplaying(false)
   }, [isReplaying, nodes])
+
+  useEffect(() => {
+    if (replayTrigger > 0) {
+      handleReplay()
+    }
+  }, [replayTrigger, handleReplay])
 
   const handleMessagePassing = useCallback(async () => {
     if (isReplaying || nodes.length === 0) return
@@ -277,7 +283,7 @@ export default function PropagationGraph({ result }) {
   const handleReset = () => { setZoom(1); setPan({ x: 0, y: 0 }); setSelectedNode(null) }
 
   if (nodes.length === 0) return (
-    <div className="graph-canvas-frame" style={{display:'flex', alignItems:'center', justifyContent:'center', color:'var(--text-dim)', fontSize:'0.82rem'}}>
+    <div className="graph-canvas-frame" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-dim)', fontSize: '0.82rem' }}>
       No graph cascade data available
     </div>
   )
@@ -286,8 +292,8 @@ export default function PropagationGraph({ result }) {
     <div className="graph-stage-wrapper">
       {/* Refined Toolbar */}
       <div className="graph-top-controls">
-        <div style={{display:'flex', alignItems:'center', gap:'0.5rem'}}>
-          <span style={{fontSize:'0.65rem', fontWeight:600, color:'var(--text-dim)', textTransform:'uppercase'}}>Flow:</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <span style={{ fontSize: '0.65rem', fontWeight: 600, color: 'var(--text-dim)', textTransform: 'uppercase' }}>Flow:</span>
           <div className="btn-group-pill">
             <button
               className={`pill-toggle-btn ${directionView === 'td' ? 'active' : ''}`}
@@ -310,17 +316,17 @@ export default function PropagationGraph({ result }) {
           </div>
         </div>
 
-        <div style={{display:'flex', alignItems:'center', gap:'0.4rem'}}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
           <button className="action-btn-pill" onClick={handleReplay} disabled={isReplaying}>
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <polygon points="5 3 19 12 5 21 5 3"/>
+              <polygon points="5 3 19 12 5 21 5 3" />
             </svg>
             <span>{isReplaying ? 'Replaying...' : 'Replay Cascade'}</span>
           </button>
 
           <button className="action-btn-pill" onClick={handleMessagePassing} disabled={isReplaying}>
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
             </svg>
             <span>Message Passing</span>
           </button>
@@ -340,14 +346,14 @@ export default function PropagationGraph({ result }) {
 
         {/* Hover Tooltip */}
         {tooltip && (
-          <div className="tooltip" style={{left: tooltip.x, top: tooltip.y}}>
-            <div style={{fontWeight:700, color:'#38bdf8', marginBottom:'0.2rem'}}>
+          <div className="tooltip" style={{ left: tooltip.x, top: tooltip.y }}>
+            <div style={{ fontWeight: 700, color: '#38bdf8', marginBottom: '0.2rem' }}>
               {tooltip.node.is_source ? '★ Source Root Node' : `Node #${tooltip.node.id}`}
             </div>
             <div>Tree Depth: <strong>{tooltip.node.depth}</strong></div>
             <div>Relative Delay: <strong>{tooltip.node.relative_time != null ? `${tooltip.node.relative_time}m` : '0.0m'}</strong></div>
             <div>Replies: <strong>{tooltip.node.out_degree ?? 0}</strong></div>
-            <div style={{fontSize:'0.6rem', color:'var(--text-dim)', marginTop:'0.25rem', borderTop:'1px solid var(--border-subtle)', paddingTop:'0.2rem'}}>
+            <div style={{ fontSize: '0.6rem', color: 'var(--text-dim)', marginTop: '0.25rem', borderTop: '1px solid var(--border-subtle)', paddingTop: '0.2rem' }}>
               Click to inspect details
             </div>
           </div>
@@ -374,14 +380,14 @@ export default function PropagationGraph({ result }) {
         {/* Legend */}
         <div className="canvas-legend-box">
           <div className="legend-row">
-            <span className="legend-dot-indicator" style={{background: predColor, boxShadow:`0 0 6px ${predColor}`}} />
-            <span>Root Post</span>
+            <span className="legend-dot-indicator" style={{ background: predColor, boxShadow: `0 0 6px ${predColor}` }} />
+            <span>Source Claim</span>
           </div>
           <div className="legend-row">
-            <span className="legend-dot-indicator" style={{background:'rgba(56, 189, 248, 0.7)'}} />
-            <span>Retweet / Reply</span>
+            <span className="legend-dot-indicator" style={{ background: 'rgba(56, 189, 248, 0.7)' }} />
+            <span>Reply / Comment</span>
           </div>
-          <div style={{color:'var(--text-dim)', marginTop:'0.2rem', fontSize:'0.6rem', fontFamily:'var(--font-mono)'}}>
+          <div style={{ color: 'var(--text-dim)', marginTop: '0.2rem', fontSize: '0.6rem', fontFamily: 'var(--font-mono)' }}>
             {nodes.length} nodes · Depth {maxDepth}
           </div>
         </div>

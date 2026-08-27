@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 
 const STEPS = [
   {
@@ -73,7 +73,7 @@ export default function ModelPipeline({ activeStep }) {
           })}
         </div>
       </div>
-      <div style={{fontSize:'0.68rem', color:'#475569', marginTop:'0.5rem', textAlign:'center'}}>
+      <div style={{ fontSize: '0.68rem', color: '#475569', marginTop: '0.5rem', textAlign: 'center' }}>
         Hover each stage for details · Stages pulse during active inference
       </div>
     </div>

@@ -1,4 +1,4 @@
-﻿export default function LoadingState({ message }) {
+export default function LoadingState({ message }) {
   return (
     <div className="loading-overlay">
       <div className="spinner" />

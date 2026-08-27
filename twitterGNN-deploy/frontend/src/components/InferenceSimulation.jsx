@@ -118,7 +118,7 @@ export default function InferenceSimulation({ activeStep, isAnalyzing, result })
 
   return (
     <div className="sim-flow-center-container">
-      <div style={{fontSize:'0.65rem', color:'var(--text-muted)', textAlign:'center', marginBottom:'0.6rem'}}>
+      <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textAlign: 'center', marginBottom: '0.6rem' }}>
         Interactive GNN architecture simulation · Stages illuminate in real time during inference
       </div>
 
